@@ -22,40 +22,37 @@ window.SITE = {
 
   profile: {
     name: "Jinyang (Gene) He",   // last word is set in accent; a (nickname) is shown softer and used for initials
-    role: "M.S. Computer Science",
-    affiliation: "Example University",
+    role: "M.S. Information Technology & Strategy",
+    affiliation: "Carnegie Mellon University",
     location: "Pittsburgh, PA",
     timezone: "America/New_York", // drives the live local-time clock (or remove)
     tagline: "I study <em>how systems learn</em> and build tools that make them easier to reason about.", // (html)
     status: [                    // rotates under the tagline
-      "Currently — researching efficient inference for small language models",
-      "Currently — TA for Introduction to Machine Learning",
+      "Currently — researching llms application on software update",
+      "Currently — building small agentic production apps",
+      // "Currently — TA for Introduction to Machine Learning",
       "Open to — summer 2027 research internships",
     ],
-    photo: null,                 // e.g. "assets/img/me.jpg" — null shows a monogram
-    resume: null,                // e.g. "assets/cv.pdf"
-    email: "you@example.edu",
+    photo: "assets/img/portrait.png", // cut-out (transparent PNG) works best — null shows a monogram
+    resume: "assets/Resume.pdf",                // e.g. "assets/cv.pdf"
+    email: "genehe@cmu.edu",
     links: [
-      { label: "GitHub",   url: "https://github.com/your-handle" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle" },
-      { label: "Scholar",  url: "https://scholar.google.com/" },
+      { label: "GitHub",   url: "https://github.com/manager-he" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/jy-he/" },
+      // { label: "Scholar",  url: "https://scholar.google.com/" },
     ],
     interests: [                 // scrolling ticker under the hero (optional)
-      "Machine Learning", "Distributed Systems", "Compilers", "HCI",
-      "Computer Vision", "Data Visualization", "Open Source",
+      "Machine Learning", "Deep Learning", "Web application", 
+      "LLMs", "Design Pattern",
+      "Computer Vision", "Data Visualization", "Information Security",
     ],
   },
 
   home: {
     // (html) short bio shown on the home page
     body: `
-        <p>I'm a graduate student in computer science. My work sits between
-        <strong>machine learning</strong> and <strong>systems</strong>: I like
-        taking ideas that work in a notebook and making them fast, reliable and
-        understandable in the real world.</p>
-        <p>Before grad school I studied mathematics and spent a summer building
-        data pipelines. Outside of work: film photography, long runs and
-        badly-tuned guitars.</p>`,                             // (html)
+        <p>I'm a graduate student in carnegie mellon university focusing on ml-based application systems. I like exploring new tools and taking ideas into my small application. 
+        <p>Before grad school I earned my bachelor's degree in computer science and spent a summer as ml intern. Outside of work: movies, running and cooking.</p>`,                             // (html)
     facts: [
       { k: "Focus",     v: "ML Systems · Efficient Inference" },
       { k: "Languages", v: "Python, C++, TypeScript, Rust" },
@@ -74,45 +71,45 @@ window.SITE = {
       title: "Education",
       items: [
         {
-          school: "Example University",
-          url: "https://example.edu",
-          degree: "Master of Science",
-          field: "Computer Science",
-          start: "2025",
+          school: "Carnegie Mellon University",
+          url: "https://www.cmu.edu/",
+          degree: "Master",
+          field: "Information Technology and Strategy",
+          start: "2026",
           end: null,               // null → "Now"
           location: "Pittsburgh, PA",
-          gpa: "4.0 / 4.0",
-          advisor: "Prof. Jane Doe",
-          summary: "Research in efficient deep learning systems; thesis on quantization-aware serving.", // (html)
+          gpa: "pending",
+          advisor: "Prof. Mark Gardner",
+          summary: "Studying in ML, NLP and application systems.", // (html)
           highlights: [
-            "Graduate Teaching Assistant — Intro to Machine Learning",
-            "Departmental Fellowship",
+            // "Graduate Teaching Assistant — Intro to Machine Learning",
+            // "Departmental Fellowship",
           ],
           courses: [
-            { code: "10-701", name: "Machine Learning" },
-            { code: "15-746", name: "Storage Systems" },
-            { code: "11-785", name: "Deep Learning" },
-            { code: "15-745", name: "Optimizing Compilers" },
+            { code: "10-601", name: "Introduction to Machine Learning" },
+            { code: "11-611", name: "Natural Language Processing" },
+            { code: "17-645", name: "Machine Learning in Production" },
+            // { code: "15-745", name: "Optimizing Compilers" },
           ],
         },
         {
-          school: "Another University",
-          url: "https://example.org",
+          school: "Tongji University",
+          url: "https://en.tongji.edu.cn",
           degree: "Bachelor of Science",
-          field: "Mathematics & Computer Science",
-          start: "2021",
-          end: "2025",
-          location: "Somewhere, USA",
-          gpa: "3.9 / 4.0",
-          summary: "Minor in Statistics. Graduated <em>summa cum laude</em>.",
+          field: "Computer Science and Technology",
+          start: "2022",
+          end: "2026",
+          location: "Shanghai, CN",
+          gpa: "4.74 / 5.0",
+          summary: "Build computer science foundations and research skills. ",
           highlights: [
             "Dean's List — all semesters",
-            "Undergraduate research award",
-            "President, Competitive Programming Club",
+            "Second Prize in National Mathematics Competition",
+            "Think Award Prize in VEX Robotics World Championship",
           ],
           courses: [
             "Algorithms", "Operating Systems", "Linear Algebra",
-            "Probability", "Computer Graphics", "Databases",
+            "Probability", "Computer Systems", "Databases",
           ],
         },
       ],

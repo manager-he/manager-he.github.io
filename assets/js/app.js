@@ -195,6 +195,10 @@
     const slugs = HOME.highlights || ALL_PROJECTS.filter((x) => x.featured).map((x) => x.slug);
     const highlights = slugs.map((s) => ALL_PROJECTS.find((x) => x.slug === s)).filter(Boolean).slice(0, 2);
     const facts = (HOME.facts || []).map((f) => `<div><dt class="mono">${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('');
+    const nameHTML = `<h1 class="name" tabindex="-1">${esc(words.join(' ')).replace(/\(([^)]+)\)/, '<span class="nick">($1)</span>')}${last ? ` <em>${esc(last)}</em>` : ''}</h1>`;
+    const roleHTML = `<p class="role mono">${esc(p.role || '')}${p.affiliation ? ` <span>@ ${esc(p.affiliation)}</span>` : ''}</p>`;
+    const taglineHTML = p.tagline ? `<p class="tagline">${p.tagline}</p>` : '';
+    const statusHTML = p.status?.length ? `<p class="status mono"><span class="pulse" aria-hidden="true"></span><span id="status" aria-live="polite">${esc(p.status[0])}</span></p>` : '';
     const links = [
       p.resume && `<a class="btn btn--solid" ${linkAttrs(p.resume)}>Résumé ${ARROW}</a>`,
       p.email && `<a class="btn" href="mailto:${esc(p.email)}">Email</a>`,
@@ -214,15 +218,21 @@
           ${p.location ? `<span>${esc(p.location)}</span>` : ''}
           ${p.timezone ? `<span><span id="clock">--:--</span> local</span>` : ''}
         </div>
+        ${p.photo ? `
+        <div class="stage reveal" style="--i:1">
+          <figure class="portrait">
+            <svg class="portrait-rings" viewBox="0 0 200 200" aria-hidden="true">${[34, 50, 66, 82, 98].map((r) => `<circle cx="100" cy="100" r="${r}"/>`).join('')}</svg>
+            <img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">
+            <figcaption class="mono" aria-hidden="true">fig. 01 — ${esc(initials)}</figcaption>
+          </figure>
+          <div class="stage-top">${taglineHTML}${statusHTML}</div>
+          <div class="stage-name">${nameHTML}${roleHTML}</div>
+        </div>` : `
         <div class="id reveal" style="--i:1">
-          ${p.photo ? `<img class="avatar" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : `<div class="avatar monogram" aria-hidden="true">${esc(initials)}</div>`}
-          <div>
-            <h1 class="name" tabindex="-1">${esc(words.join(' ')).replace(/\(([^)]+)\)/, '<span class="nick">($1)</span>')}${last ? ` <em>${esc(last)}</em>` : ''}</h1>
-            <p class="role mono">${esc(p.role || '')}${p.affiliation ? ` <span>@ ${esc(p.affiliation)}</span>` : ''}</p>
-          </div>
+          <div class="avatar monogram" aria-hidden="true">${esc(initials)}</div>
+          <div>${nameHTML}${roleHTML}</div>
         </div>
-        ${p.tagline ? `<p class="tagline reveal" style="--i:2">${p.tagline}</p>` : ''}
-        ${p.status?.length ? `<p class="status mono reveal" style="--i:2"><span class="pulse" aria-hidden="true"></span><span id="status" aria-live="polite">${esc(p.status[0])}</span></p>` : ''}
+        <div class="reveal" style="--i:2">${taglineHTML}${statusHTML}</div>`}
         ${HOME.body ? `<div class="prose home-bio reveal" style="--i:3">${HOME.body}</div>` : ''}
         ${facts ? `<dl class="mini-facts reveal" style="--i:4">${facts}</dl>` : ''}
         ${p.interests?.length ? `<ul class="tags mono interests reveal" style="--i:4">${p.interests.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
