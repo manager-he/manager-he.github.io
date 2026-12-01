@@ -1,158 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name - Graduate Student</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Personal website — education and projects.">
+
+  <!-- Set theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-    <main>
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="about-content">
-                    <div class="profile-image">
-                        <img src="profile.jpg" alt="Graduate student profile photo" id="profile-pic">
-                    </div>
-                    <div class="about-text">
-                        <h1>Your Name</h1>
-                        <h2>Graduate Student</h2>
-                        <p>
-                            Welcome to my personal website! I am a graduate student passionate about [Your Field of Study]. 
-                            This website showcases my academic journey, research interests, and professional accomplishments.
-                        </p>
-                        <p>
-                            I am currently pursuing my [Master's/Ph.D.] degree at [University Name], where I focus on 
-                            [Brief description of your research area or academic interests].
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand mono" href="#/" id="brand"></a>
+      <nav class="topnav" id="topnav" aria-label="Pages"></nav>
+      <div class="topbar-actions">
+        <button class="btn-ghost mono" id="open-palette" type="button" aria-label="Open command menu">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="kbd-hint"><kbd>⌘</kbd><kbd>K</kbd></span>
+        </button>
+        <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <div class="container">
-                <h2 class="section-title">Education</h2>
-                <div class="education-item">
-                    <h3>Ph.D./Master's in [Your Field]</h3>
-                    <p class="institution">[University Name]</p>
-                    <p class="date">[Start Year] - Present</p>
-                    <ul>
-                        <li>Focus: [Your research focus or specialization]</li>
-                        <li>Advisor: [Advisor's Name]</li>
-                        <li>GPA: [Your GPA] (if applicable)</li>
-                    </ul>
-                </div>
-                <div class="education-item">
-                    <h3>Bachelor of Science/Arts in [Your Field]</h3>
-                    <p class="institution">[University Name]</p>
-                    <p class="date">[Start Year] - [End Year]</p>
-                    <ul>
-                        <li>Major: [Your Major]</li>
-                        <li>Minor: [Your Minor] (if applicable)</li>
-                        <li>Honors: [Any honors or distinctions]</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+  <main id="main" class="main"></main>
 
-        <!-- Research Section -->
-        <section id="research" class="section">
-            <div class="container">
-                <h2 class="section-title">Research</h2>
-                
-                <div class="research-interests">
-                    <h3>Research Interests</h3>
-                    <ul>
-                        <li>Research Area 1</li>
-                        <li>Research Area 2</li>
-                        <li>Research Area 3</li>
-                        <li>Research Area 4</li>
-                    </ul>
-                </div>
+  <footer class="footer" id="footer"></footer>
 
-                <div class="research-projects">
-                    <h3>Current Projects</h3>
-                    <div class="project">
-                        <h4>Project Title 1</h4>
-                        <p>
-                            Brief description of your research project. Explain the problem you're addressing, 
-                            your methodology, and the potential impact of your work.
-                        </p>
-                    </div>
-                    <div class="project">
-                        <h4>Project Title 2</h4>
-                        <p>
-                            Brief description of your research project. Explain the problem you're addressing, 
-                            your methodology, and the potential impact of your work.
-                        </p>
-                    </div>
-                </div>
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <div class="palette-box">
+      <input class="palette-input" id="palette-input" type="text" placeholder="Jump to a page, project or link…" autocomplete="off" spellcheck="false">
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </dialog>
 
-                <div class="publications">
-                    <h3>Publications</h3>
-                    <div class="publication">
-                        <p>
-                            <strong>Author Names.</strong> "Paper Title." 
-                            <em>Conference/Journal Name</em>, Year.
-                        </p>
-                    </div>
-                    <div class="publication">
-                        <p>
-                            <strong>Author Names.</strong> "Paper Title." 
-                            <em>Conference/Journal Name</em>, Year.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="container">
-                <h2 class="section-title">Contact & Links</h2>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <h3>Email</h3>
-                        <p><a href="mailto:your.email@university.edu">your.email@university.edu</a></p>
-                    </div>
-                    <div class="contact-item">
-                        <h3>Office</h3>
-                        <p>Building Name, Room Number<br>
-                        University Name<br>
-                        City, State ZIP</p>
-                    </div>
-                    <div class="contact-item">
-                        <h3>Links</h3>
-                        <ul class="social-links">
-                            <li><a href="https://github.com/yourusername" target="_blank">GitHub</a></li>
-                            <li><a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a></li>
-                            <li><a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank">Google Scholar</a></li>
-                            <li><a href="cv.pdf" target="_blank">CV (PDF)</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Your Name. All rights reserved.</p>
-        </div>
-    </footer>
+  <!-- 1) Your content.  2) The renderer. -->
+  <script src="data/site.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
