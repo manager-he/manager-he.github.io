@@ -14,14 +14,14 @@
 
 window.SITE = {
   meta: {
-    title: "Your Name — Portfolio",
+    title: "Jinyang (Gene) He — Portfolio",
     description: "Student, engineer and builder. Education and selected projects.",
     accent: "#e0482b",           // one accent color drives the whole theme
     updated: "2026-11",          // shown in the footer
   },
 
   profile: {
-    name: "Your Name",           // last word(s) are set in italic accent
+    name: "Jinyang (Gene) He",   // last word is set in accent; a (nickname) is shown softer and used for initials
     role: "M.S. Computer Science",
     affiliation: "Example University",
     location: "Pittsburgh, PA",
@@ -229,7 +229,7 @@ window.SITE = {
       type: "list",
       title: "Honors & Papers",
       items: [
-        { year: "2026", title: "TinyServe: Fast Small-Model Inference on One GPU", meta: "<strong>Your Name</strong>, A. Coauthor — Workshop @ Conference", url: "#" },
+        { year: "2026", title: "TinyServe: Fast Small-Model Inference on One GPU", meta: "<strong>Jinyang He</strong>, A. Coauthor — Workshop @ Conference", url: "#" },
         { year: "2025", title: "Departmental Graduate Fellowship", meta: "Example University" },
         { year: "2024", title: "1st Place, Campus Hackathon", meta: "Sketch2UI — 200+ participants" },
       ],

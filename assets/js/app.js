@@ -26,6 +26,12 @@
   const isExternal = (url) => /^https?:\/\//.test(url);
   const linkAttrs = (url) => `href="${esc(url)}"${isExternal(url) ? ' target="_blank" rel="noopener"' : ''}`;
   const plural = (n, w) => `${pad(n)} ${w}${n === 1 ? '' : 's'}`;
+  const nameInitials = (name) => {
+    const nick = name.match(/\(([^)]+)\)/);
+    const words = name.replace(/\([^)]*\)/g, ' ').trim().split(/\s+/);
+    const first = nick ? nick[1].trim() : words[0];
+    return ((first[0] || '') + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+  };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ARROW = '<svg class="arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -184,7 +190,7 @@
     const p = PROFILE;
     const words = p.name.trim().split(/\s+/);
     const last = words.length > 1 ? words.pop() : '';
-    const initials = p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const initials = nameInitials(p.name);
 
     const slugs = HOME.highlights || ALL_PROJECTS.filter((x) => x.featured).map((x) => x.slug);
     const highlights = slugs.map((s) => ALL_PROJECTS.find((x) => x.slug === s)).filter(Boolean).slice(0, 2);
@@ -211,7 +217,7 @@
         <div class="id reveal" style="--i:1">
           ${p.photo ? `<img class="avatar" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">` : `<div class="avatar monogram" aria-hidden="true">${esc(initials)}</div>`}
           <div>
-            <h1 class="name" tabindex="-1">${esc(words.join(' '))}${last ? ` <em>${esc(last)}</em>` : ''}</h1>
+            <h1 class="name" tabindex="-1">${esc(words.join(' ')).replace(/\(([^)]+)\)/, '<span class="nick">($1)</span>')}${last ? ` <em>${esc(last)}</em>` : ''}</h1>
             <p class="role mono">${esc(p.role || '')}${p.affiliation ? ` <span>@ ${esc(p.affiliation)}</span>` : ''}</p>
           </div>
         </div>
@@ -423,7 +429,7 @@
   }
 
   function setFavicon(name) {
-    const ch = esc(name.trim()[0] || '•');
+    const ch = esc(nameInitials(name)[0] || '•');
     const accent = SITE.meta?.accent || '#e0482b';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${accent}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#fff">${ch}</text></svg>`;
     const link = document.createElement('link');

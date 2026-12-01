@@ -170,6 +170,7 @@ a:hover > .arrow, .card:hover .arrow { transform: translate(2px, -2px); }
 }
 .name { margin: 0; font: 400 clamp(40px, 4.6vw, 60px)/1 var(--serif); letter-spacing: -.02em; }
 .name em { color: var(--accent); }
+.name .nick { color: var(--ink-3); font-style: italic; }
 .role { margin: 8px 0 0; text-transform: uppercase; }
 .role span { color: var(--ink-3); }
 .tagline { margin: 26px 0 0; max-width: 32ch; font: 400 clamp(22px, 2.2vw, 28px)/1.25 var(--serif); }
