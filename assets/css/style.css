@@ -360,6 +360,7 @@ a:hover > .arrow, .card:hover .arrow { transform: translate(2px, -2px); }
 .card[hidden] { display: none; }
 .card-cover { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); color: var(--ink-3); border-bottom: 1px solid var(--line); }
 .card-cover img, .card-cover .gen { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.card-cover img, .pd-cover img { object-fit: contain; background: #fff; padding: 4%; box-sizing: border-box; }
 .card:hover .card-cover img, .card:hover .card-cover .gen { transform: scale(1.04); }
 .gen { display: block; }
 .gen g { opacity: .55; }
@@ -396,6 +397,8 @@ a:hover > .arrow, .card:hover .arrow { transform: translate(2px, -2px); }
 /* ---------- single project page ---------- */
 .pd-cover { aspect-ratio: 21 / 8; overflow: hidden; background: var(--paper-2); color: var(--ink-3); border: 1px solid var(--line); border-radius: 8px; }
 .pd-cover img, .pd-cover .gen { width: 100%; height: 100%; object-fit: cover; }
+.pd-cover:has(img) { aspect-ratio: auto; background: #fff; }
+.pd-cover img { height: auto; max-height: 70vh; object-fit: contain; margin-inline: auto; }
 .pd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 5vw, 64px); margin-top: clamp(24px, 4vw, 40px); }
 .pd-num { color: var(--ink-3); margin: 0; }
 .pd-num i { font-style: normal; opacity: .6; }

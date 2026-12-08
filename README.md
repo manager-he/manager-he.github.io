@@ -65,7 +65,7 @@ The same type can be used more than once.
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000
 # open http://localhost:8000
 ```
 
