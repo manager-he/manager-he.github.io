@@ -131,6 +131,9 @@ window.SITE = {
           tags: ["MLOps", "ML Systems", "Recommender Systems"],
           stack: ["Python", "PyTorch", "MLflow", "Kafka", "Docker", "nginx", "Flask", "Grafana"],
           image: "https://raw.githubusercontent.com/manager-he/movie-recommender-mlops/main/img/ui_recommendations.png",
+          // "cover <position>" fills the card and crops the rest; the position is the part to keep:
+          // "center" (default), "left top", "right", "bottom", "30% 0%"… Omit imageFit to show the whole image on white.
+          imageFit: "cover left top",
           description: `
             <p>For CMU's Machine Learning in Production course, my team of five built and
             ran a recommendation service for a simulated movie streaming platform. Each

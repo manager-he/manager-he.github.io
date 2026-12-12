@@ -399,6 +399,8 @@ a:hover > .arrow, .card:hover .arrow { transform: translate(2px, -2px); }
 .pd-cover img, .pd-cover .gen { width: 100%; height: 100%; object-fit: cover; }
 .pd-cover:has(img) { aspect-ratio: auto; background: #fff; }
 .pd-cover img { height: auto; max-height: 70vh; object-fit: contain; margin-inline: auto; }
+.card-cover img.fill, .pd-cover img.fill { object-fit: cover; padding: 0; background: none; }
+.pd-cover:has(img.fill) { background: none; } /* no white edge at the rounded corners */
 .pd-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 5vw, 64px); margin-top: clamp(24px, 4vw, 40px); }
 .pd-num { color: var(--ink-3); margin: 0; }
 .pd-num i { font-style: normal; opacity: .6; }

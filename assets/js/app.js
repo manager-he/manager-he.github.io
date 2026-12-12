@@ -84,7 +84,12 @@
       <circle class="gen-blob" cx="${bx}" cy="${by}" r="${br}"/>
       <g fill="none" stroke="currentColor" stroke-width="1.1">${lines}</g></svg>`;
   }
-  const media = (p) => (p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : cover(p.slug));
+  const media = (p) => {
+    if (!p.image) return cover(p.slug);
+    const [fit, ...pos] = (p.imageFit || '').trim().split(/\s+/); // e.g. "cover left top"
+    const fill = fit === 'cover' ? ` class="fill" style="object-position:${esc(pos.join(' ') || 'center')}"` : '';
+    return `<img src="${esc(p.image)}"${fill} alt="" loading="lazy">`;
+  };
 
   /* ---------- shared pieces ---------- */
   function projectCard(page, p, i, cls = '') {
