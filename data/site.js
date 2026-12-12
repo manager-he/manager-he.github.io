@@ -61,7 +61,7 @@ window.SITE = {
     ],
     // slugs of 1–2 projects to feature on the home page
     // (if omitted, projects with `featured: true` are used)
-    highlights: ["tiny-serve", "atlas"],
+    highlights: ["movie-recommender", "srl"],
   },
 
   pages: [
@@ -121,30 +121,45 @@ window.SITE = {
       title: "Projects",
       items: [
         {
-          slug: "tiny-serve",
-          title: "TinyServe",
+          slug: "movie-recommender",
+          title: "Movie Rec Service",
           year: "2026",
-          status: "Active",
-          role: "Lead author",
+          status: "Course project",
+          role: "ML model and MLOps owner, team of 5",
           featured: true,          // featured cards are larger
-          summary: "A lightweight inference server that cuts small-model latency by 3× with speculative decoding and paged KV-cache.",
-          tags: ["ML Systems", "Research"],
-          stack: ["Python", "CUDA", "C++"],
-          image: null,             // e.g. "assets/img/tinyserve.png" — null draws a generative cover
+          summary: "A movie recommendation service that handled about 5 million simulated requests a week. I built the model and the pipeline that retrains, checks and deploys it with zero downtime.",
+          tags: ["MLOps", "ML Systems", "Recommender Systems"],
+          stack: ["Python", "PyTorch", "MLflow", "Kafka", "Docker", "nginx", "Flask", "Grafana"],
+          image: "https://raw.githubusercontent.com/manager-he/movie-recommender-mlops/main/img/ui_recommendations.png",
           description: `
-            <p>TinyServe is a research prototype exploring how far a single
-            consumer GPU can go when serving 1–3B parameter models.</p>
+            <p>For CMU's Machine Learning in Production course, my team of five built and
+            ran a recommendation service for a simulated movie streaming platform. Each
+            request had to return up to 20 movies in under 600 ms, and the service had to
+            stay up while we kept updating the model behind it. I owned the model, its path
+            to production and the security analysis.</p>
             <h4>What I did</h4>
             <ul>
-              <li>Designed a paged KV-cache allocator that reduces fragmentation by 40%.</li>
-              <li>Implemented speculative decoding with a 4-layer draft model.</li>
-              <li>Wrote a benchmark harness used by two other lab projects.</li>
+              <li><strong>Model:</strong> Built a Wide &amp; Deep recommender in PyTorch. It narrows the catalog to 80 candidates for each user and ranks only those, which kept average inference around 10 ms.</li>
+              <li><strong>Retraining:</strong> Built a service that retrains the model every 18 hours on about a day of fresh Kafka events, runs it through a quality gate and registers it in MLflow.</li>
+              <li><strong>Deployment:</strong> Wrote the blue/green deploy script. It starts the new model next to the live one, switches traffic once the new one is healthy and rolls back if a step fails.</li>
+              <li><strong>Security:</strong> Found 25 fake accounts that were skewing our training data by rating movies they hadn't watched, and added a filter that now runs on every retrain.</li>
             </ul>
             <h4>Results</h4>
-            <p>3.1× lower p50 latency and 2.4× higher throughput versus a naive baseline.</p>`, // (html)
+            <ul>
+              <li>The pipeline produced 49 model versions. It promoted 39 automatically and blocked 5 that failed the quality gate.</li>
+              <li>Across 76 automated deploys, all 6,515 probe requests sent during the switches succeeded.</li>
+              <li>One other deploy failed because the new model needed too much memory. It rolled back automatically without a failed request.</li>
+            </ul>
+            <h4>What I learned</h4>
+            <p>Offline accuracy was the wrong test for deploying a model. Users mostly watched
+            what the live model recommended, so our logged data favored that model: it had a
+            hit rate@10 of 0.63, while a fresh retrain reached only 0.38. I redesigned the gate
+            to ask whether a model is safe to serve, with checks on catalog coverage, list
+            diversity, data freshness and latency.</p>`, // (html)
           links: [
-            { label: "Code",  url: "https://github.com/" },
-            { label: "Paper", url: "#" },
+            { label: "Code", url: "https://github.com/manager-he/movie-recommender-mlops" },
+            { label: "Video", url: "https://docs.google.com/videos/d/1I0E_1Z__f2ZHlIIa6pSiVB9q_r5S1N9DieMIKauYgj4/play?usp=sharing"},
+            { label: "Slide", url: "https://github.com/manager-he/movie-recommender-mlops/blob/main/docs/Up_Not_Equal_Right.pdf"}
           ],
         },
         {
