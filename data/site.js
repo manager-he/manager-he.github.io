@@ -34,7 +34,7 @@ window.SITE = {
       "Open to — summer 2027 research internships",
     ],
     photo: "assets/img/portrait.png", // cut-out (transparent PNG) works best — null shows a monogram
-    resume: "assets/Resume.pdf",                // e.g. "assets/cv.pdf"
+    resume: "docs/Resume.pdf",               
     email: "genehe@cmu.edu",
     links: [
       { label: "GitHub",   url: "https://github.com/manager-he" },
