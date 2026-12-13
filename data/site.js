@@ -51,17 +51,17 @@ window.SITE = {
   home: {
     // (html) short bio shown on the home page
     body: `
-        <p>I'm a graduate student in carnegie mellon university focusing on ml-based application systems. I like exploring new tools and taking ideas into my small application. 
-        <p>Before grad school I earned my bachelor's degree in computer science and spent a summer as ml intern. Outside of work: movies, running and cooking.</p>`,                             // (html)
+        <p>I'm a graduate student in carnegie mellon university focusing on ml-based application systems. I like exploring new tools and bringing ideas into my small application. 
+        <p>Before grad school I earned my bachelor's degree in computer science and spent a summer as a ml intern. I spend my time looking for lasting value in an increasingly fast-paced world. </p>`,    // (html)
     facts: [
       { k: "Focus",     v: "ML Systems · Efficient Inference" },
-      { k: "Languages", v: "Python, C++, TypeScript, Rust" },
-      { k: "Tools",     v: "PyTorch, CUDA, Docker, React" },
+      { k: "Languages", v: "Python, C/C++, JavaScript, SQL" },
+      { k: "Tools",     v: "PyTorch, CUDA, Docker, Git, React" },
       { k: "Spoken",    v: "English, Mandarin" },
     ],
     // slugs of 1–2 projects to feature on the home page
     // (if omitted, projects with `featured: true` are used)
-    highlights: ["movie-recommender", "srl"],
+    highlights: ["movie-recommender", "procday"],
   },
 
   pages: [
@@ -177,6 +177,67 @@ window.SITE = {
           stack: ["LLMOps", "Phoenix", "OpenAI"],
           description: `<p>I built a pipeline to test how well a LLM can do semantic role labeling, a classic NLP task that identifies who did what to whom in a sentence. I compared four prompting strategies and tracked every experiment to see what actually improves accuracy. I designed targeted metrics to explain the model's behavior and guide prompt improvements. Giving the model the verb's propbank annotation with few-shot learning worked best and cut labeling errors by more than half.</p>`,
           links: [{ label: "Code", url: "https://github.com/manager-he/llm-srl-propbank" }],
+        },
+        {
+          slug: "procday",
+          title: "Procday: Agentic Personal Planner",
+          year: "2026",
+          status: "Personal project",
+          role: "Solo",
+          image: "https://raw.githubusercontent.com/manager-he/procday/main/docs/images/today-light.png",
+          imageFit: "cover left top",
+          summary: "A personal planner for events, tasks, reminders and records that you can drive in plain English, with an MCP server so Claude Code, Cursor or any MCP client can use it too.",
+          tags: ["Agents", "LLM", "Web App"],
+          stack: ["FastAPI", "LiteLLM", "MCP", "React", "SQL", "CI"],
+          description: `
+            <p>Procday is a personal planner for events, tasks, reminders and records. I built
+            it to try out agentic workflows in a small app I use every day.</p>
+            <ul>
+              <li><strong>Architecture:</strong> A layered design keeps database access, business logic and presentation separate.</li>
+              <li><strong>Agent:</strong> An agentic workflow with a guardrail system lets you work with the planner in plain English, safely.</li>
+              <li><strong>MCP server:</strong> Claude Code, Cursor or any other MCP client can read and update the planner.</li>
+            </ul>`, // (html)
+          links: [{ label: "Code", url: "https://github.com/manager-he/procday" }],
+        },
+        {
+          slug: "python-api-incompatibility",
+          title: "LLM-Based Python API Incompatibility Detection",
+          year: "2024–26",
+          status: "Research",
+          role: "Research Assistant, Tongji University",
+          summary: "Detecting breaking API changes between Python library versions with LLMs. Control-flow-graph prompting raised recall by over 30%, and multi-agent runtime validation reached 89% precision and 91% recall.",
+          tags: ["LLM", "Agents", "Software Engineering"],
+          stack: ["Python", "LLM Agents", "GitHub CLI", "Data Annotation"],
+          description: `
+            <p>When a Python library changes its API, code that depends on it can break
+            without warning. This research project uses LLMs to detect these
+            incompatibilities between library versions.</p>
+            <ul>
+              <li><strong>Benchmark:</strong> Collected a dataset of 170+ API pairs from 10 top Python libraries on GitHub.</li>
+              <li><strong>Detection:</strong> Used chain-of-thought prompting to build a control flow graph (CFG) of each API, which improved recall by over 30% over the baseline model.</li>
+              <li><strong>Validation:</strong> Added multi-agent dynamic validation with runtime tests, reaching 89% precision and 91% recall.</li>
+            </ul>`, // (html)
+          links: [],
+        },
+        {
+          slug: "dfu-segmentation",
+          title: "DFU Image Segmentation with Deep Learning",
+          year: "2025–26",
+          status: "Undergraduate thesis",
+          role: "Research Assistant, Tongji University",
+          summary: "A lightweight model for segmenting diabetic foot ulcer (DFU) wounds in medical images. It is 90% smaller and scores 10.8% higher mIoU, and the thesis received a Grade A.",
+          tags: ["Computer Vision", "Medical Imaging", "Deep Learning"],
+          stack: ["Python", "PyTorch", "Cloud Computing", "Data Analysis"],
+          description: `
+            <p>Diabetic foot ulcer wounds vary widely in size, which makes them hard to
+            segment accurately. For my undergraduate thesis I designed a lightweight
+            segmentation model and trained it on cloud servers.</p>
+            <ul>
+              <li><strong>Model:</strong> Combined omni-scale global-local attention with state space modeling to handle wounds of very different sizes.</li>
+              <li><strong>Results:</strong> Cut model size by 90% while improving mIoU by 10.8%.</li>
+              <li>The thesis was awarded Grade A.</li>
+            </ul>`, // (html)
+          links: [],
         },
       ],
     },
