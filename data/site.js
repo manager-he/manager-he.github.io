@@ -178,40 +178,6 @@ window.SITE = {
           description: `<p>I built a pipeline to test how well a LLM can do semantic role labeling, a classic NLP task that identifies who did what to whom in a sentence. I compared four prompting strategies and tracked every experiment to see what actually improves accuracy. I designed targeted metrics to explain the model's behavior and guide prompt improvements. Giving the model the verb's propbank annotation with few-shot learning worked best and cut labeling errors by more than half.</p>`,
           links: [{ label: "Code", url: "https://github.com/manager-he/llm-srl-propbank" }],
         },
-        {
-          slug: "rustdb",
-          title: "rustdb",
-          year: "2024",
-          status: "Course project",
-          summary: "A teaching-oriented relational database in Rust with a B+ tree index, WAL recovery and a SQL subset.",
-          tags: ["Systems"],
-          stack: ["Rust"],
-          description: `<p>Implements buffer pool management, B+ tree indexes,
-            two-phase locking and ARIES-style recovery.</p>`,
-          links: [{ label: "Code", url: "https://github.com/" }],
-        },
-        {
-          slug: "sketch2ui",
-          title: "Sketch2UI",
-          year: "2024",
-          status: "Hackathon · 1st place",
-          summary: "Turns a whiteboard photo into a working React component in under ten seconds.",
-          tags: ["ML", "Web"],
-          stack: ["Python", "PyTorch", "React"],
-          description: `<p>48-hour hackathon project. Fine-tuned a vision model on
-            synthetic sketches and generated code from a component grammar.</p>`,
-          links: [{ label: "Devpost", url: "#" }],
-        },
-        {
-          slug: "lumen",
-          title: "Lumen",
-          year: "2023",
-          status: "Research",
-          summary: "Real-time path tracer with ReSTIR-based direct lighting, written from scratch for a graphics seminar.",
-          tags: ["Graphics", "Research"],
-          stack: ["C++", "Vulkan"],
-          links: [{ label: "Code", url: "https://github.com/" }],
-        },
       ],
     },
 
@@ -221,19 +187,27 @@ window.SITE = {
       type: "timeline",
       title: "Experience",
       items: [
+        // {
+        //   title: "Research Assistant",
+        //   org: "Example Systems Lab",
+        //   start: "2025", end: null,
+        //   body: "Efficient inference for small language models.", // (html)
+        //   tags: ["PyTorch", "CUDA"],
+        // },
         {
-          title: "Research Assistant",
-          org: "Example Systems Lab",
-          start: "2025", end: null,
-          body: "Efficient inference for small language models.", // (html)
-          tags: ["PyTorch", "CUDA"],
-        },
-        {
-          title: "Software Engineering Intern",
-          org: "Some Company",
-          start: "Summer 2024", end: "Summer 2024",
-          body: "Built a streaming data-quality service processing 5B events/day.",
-          tags: ["Go", "Kafka"],
+          title: "Machine Learning Engineer Intern",
+          org: "Huawei",
+          start: "Jun 2025", end: "Sep 2025",
+          // image: "docs/petalmap.png",
+          body: `
+            <p>Worked in Shanghai on a map route recommender, the system that ranks the
+            routes suggested for each query.</p>
+            <ul>
+              <li>Built an end-to-end PyTorch training framework with cross-functional teams to optimize and replace the route-ranking models.</li>
+              <li>Put together a high-quality dataset of 5,000 route queries for the ranking task.</li>
+              <li>Benchmarked the new model against the MLP system, reaching a 75% P@3 score.</li>
+            </ul>`, // (html)
+          tags: ["PyTorch", "Deep Learning", "Recommender Systems", "Data Analysis", "MLOps"],
         },
       ],
     },
@@ -242,11 +216,12 @@ window.SITE = {
     {
       id: "honors",
       type: "list",
-      title: "Honors & Papers",
+      title: "Honors & Leadership",
       items: [
-        { year: "2026", title: "TinyServe: Fast Small-Model Inference on One GPU", meta: "<strong>Jinyang He</strong>, A. Coauthor — Workshop @ Conference", url: "#" },
-        { year: "2025", title: "Departmental Graduate Fellowship", meta: "Example University" },
-        { year: "2024", title: "1st Place, Campus Hackathon", meta: "Sketch2UI — 200+ participants" },
+        { year: "2026", title: "Undergraduate Thesis, Grade A", meta: "DFU image segmentation with deep learning — Tongji University" },
+        { year: "2026", title: "TA & Instructor", meta: "Lectured on Calculus and TOEFL English — International foundation school" },
+        { year: "2024", title: "Think Award, VEX Robotics World Championship", meta: "Led the programming section of the TJ VEX Club and directed library building — Tongji University", url: ["https://events.vex.com/robot-competitions/college-competition/RE-VEXU-23-3692.html#awards", "https://mp.weixin.qq.com/s/KUNNvGijAnCRNQNxzPMaxQ"] },
+        { year: "2023-25", title: "Member, CS College Student Council", meta: "Assisted and organized student events — Tongji University" },
       ],
     },
 
