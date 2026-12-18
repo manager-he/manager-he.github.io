@@ -78,7 +78,7 @@ window.SITE = {
           start: "2026",
           end: null,               // null → "Now"
           location: "Pittsburgh, PA",
-          gpa: "pending",
+          gpa: "4.0 / 4.0",
           advisor: "Prof. Mark Gardner",
           summary: "Studying in ML, NLP and application systems.", // (html)
           highlights: [
